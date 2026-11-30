@@ -1,11 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\UserController;
 
 Route::inertia('/', 'Welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+    Route::middleware(['role:Administrador'])
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::get('users', [UserController::class, 'index'])->name('users.index');
+        });
 });
 
-require __DIR__.'/settings.php';
+
+require __DIR__ . '/settings.php';
