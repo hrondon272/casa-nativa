@@ -1,4 +1,3 @@
-
 # Casa Nativa - Base de datos
 
 ## 1. Configuración
@@ -37,6 +36,24 @@ Campos principales:
 - created_at
 - updated_at
 
+### passkeys
+
+Almacena las credenciales passkey (WebAuthn) de los usuarios. Es creada por el starter kit y utilizada por la autenticación con passkeys.
+
+Campos:
+- id
+- user_id
+- name
+- credential_id
+- credential
+- last_used_at
+- created_at
+- updated_at
+
+Restricciones:
+- credential_id único.
+- user_id con clave foránea a users (eliminación en cascada).
+
 ### roles
 
 Almacena los perfiles de acceso disponibles.
@@ -47,6 +64,11 @@ Campos:
 - description
 - created_at
 - updated_at
+
+Datos iniciales (RoleSeeder, idempotente mediante updateOrCreate por name):
+- Administrador
+- Vendedor
+- Asesor
 
 ### role_user
 
@@ -59,18 +81,20 @@ Campos:
 - created_at
 - updated_at
 
-Restricción:
+Restricciones:
 - Combinación user_id y role_id única.
+- user_id y role_id con clave foránea (eliminación en cascada).
 
 ## 4. Relaciones
 
 ### User
 - Pertenece a muchos roles.
+- Tiene muchas passkeys.
 
 ### Role
 - Pertenece a muchos usuarios.
 
-Relación implementada mediante belongsToMany de Eloquent.
+Relación User - Role implementada mediante belongsToMany de Eloquent con withTimestamps(). Verificada en ambas direcciones.
 
 ## 5. Tablas pendientes
 

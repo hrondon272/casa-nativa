@@ -1,11 +1,10 @@
-
 # Casa Nativa - Estado del proyecto
 
-Última actualización: 18 de noviembre de 2026.
+Última actualización: 30 de noviembre de 2026.
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de configuración y desarrollo del módulo de administración.
+Proyecto en etapa inicial de desarrollo del módulo de administración. La base de roles y la autorización por middleware están verificadas, y el listado de usuarios funciona.
 
 ## 2. Entorno configurado
 
@@ -25,10 +24,11 @@ Proyecto en etapa inicial de configuración y desarrollo del módulo de administ
 - [x] Crear base de datos casa_nativa.
 - [x] Configurar conexión MySQL.
 - [x] Ejecutar migraciones originales de Laravel.
-- [x] Crear migración de roles.
+- [x] Crear y ejecutar migración de roles.
+- [x] Crear y ejecutar migración role_user (verificada: restricción única y claves foráneas con cascada).
 - [x] Crear modelo Role.
-- [ ] Confirmar ejecución de migración role_user.
-- [ ] Confirmar ejecución de los seeders.
+- [x] Crear y ejecutar RoleSeeder (roles: Administrador, Vendedor, Asesor).
+- [x] Documentar tabla passkeys en DATABASE.md.
 
 ## 4. Administración
 
@@ -36,25 +36,28 @@ Proyecto en etapa inicial de configuración y desarrollo del módulo de administ
 - [x] Autenticación con Laravel Fortify.
 - [x] Autenticación de dos factores.
 - [x] Integración de passkeys.
-- [x] Modelo Role.
-- [x] Relación User - Role implementada en código.
-- [x] Relación Role - User implementada en código.
-- [ ] Verificar asignación de roles.
-- [ ] Implementar autorización mediante middleware o Gates/Policies.
-- [ ] Implementar gestión de usuarios.
+- [x] Relaciones User - Role y Role - User verificadas en tinker (con timestamps).
+- [x] Métodos hasRole() y hasAnyRole() en User.
+- [x] Middleware EnsureUserHasRole con alias `role` (registrado en bootstrap/app.php).
+- [x] Usuario administrador de prueba: admin@casanativa.test con rol Administrador.
+- [x] Listado de usuarios: Admin\UserController@index, ruta admin.users.index protegida con auth, verified y role:Administrador.
+- [x] Página resources/js/pages/admin/users/Index.vue con tabla, roles y paginación.
+- [ ] Crear y editar usuarios con asignación de roles.
+- [ ] Eliminar usuarios con reglas de seguridad.
+- [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
+- [ ] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
 ## 5. Próximas tareas
 
-1. Verificar migraciones y seeders de administración.
-2. Probar las relaciones entre usuarios y roles.
-3. Implementar autorización por roles.
-4. Construir el módulo de administración.
-5. Continuar con el módulo de clientes.
-6. Desarrollar el catálogo de productos.
-7. Implementar inventario.
+1. Etapa C: crear y editar usuarios, incluyendo asignación de roles (FormRequest, validaciones, formulario Vue).
+2. Etapa D: eliminar usuarios con reglas (por ejemplo, no borrar al último administrador ni a uno mismo).
+3. Agregar el enlace de usuarios a la navegación.
+4. Continuar con el módulo de clientes.
+5. Desarrollar el catálogo de productos.
+6. Implementar inventario.
 
 ## 6. Punto de continuación
 
-Retomar el proyecto verificando el estado de las migraciones y seeders.
+Retomar en la Etapa C de la gestión de usuarios: crear y editar usuarios con asignación de roles. No avanzar a la Etapa D hasta verificar la C.
 
-La siguiente tarea principal es finalizar el módulo de administración, incluyendo la asignación y autorización de roles.
+Para esta etapa se necesitan las rutas Wayfinder de `admin/users` (se generan con `php artisan wayfinder:generate`). Antes de escribir los formularios conviene revisar con `Get-ChildItem resources/js/components/ui` qué componentes de formulario trae el starter kit.

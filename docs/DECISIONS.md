@@ -59,3 +59,19 @@ Utilizar Vue.js 3, Inertia.js y TypeScript.
 
 Motivo:
 Construir una interfaz administrativa integrada con Laravel.
+
+## 8. Autorización por roles
+
+Decisión:
+Controlar el acceso a las rutas administrativas con un middleware propio (EnsureUserHasRole, alias `role`) apoyado en los métodos hasRole() y hasAnyRole() del modelo User. Las Gates y Policies se incorporarán cuando existan recursos de negocio (clientes, productos, pedidos).
+
+Motivo:
+El middleware resuelve quién puede entrar a una sección y es suficiente mientras solo existen roles. Las Policies aportan valor cuando hay que decidir sobre acciones concretas en un recurso.
+
+## 9. Rutas y tipos en el frontend
+
+Decisión:
+Generar las URLs del frontend con Wayfinder (importando desde `@/routes`) y tipar en TypeScript los datos que envía cada controlador. Enviar a Inertia solo los campos necesarios, transformándolos en el controlador.
+
+Motivo:
+Evitar URLs escritas a mano, detectar desajustes entre backend y frontend en tiempo de desarrollo y no exponer datos innecesarios en la página.
