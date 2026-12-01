@@ -4,7 +4,7 @@
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de desarrollo del módulo de administración. La base de roles y la autorización por middleware están verificadas, y el listado de usuarios funciona.
+Proyecto en etapa inicial de desarrollo del módulo de administración. La base de roles y la autorización por middleware están verificadas, y el listado de usuarios funciona con los componentes shadcn-vue del starter kit.
 
 ## 2. Entorno configurado
 
@@ -18,6 +18,7 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 - [x] Inertia.js 3
 - [x] TypeScript
 - [x] Tailwind CSS 4
+- [x] shadcn-vue (Reka UI): componentes en `resources/js/components/ui`
 
 ## 3. Base de datos
 
@@ -42,22 +43,40 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 - [x] Usuario administrador de prueba: admin@casanativa.test con rol Administrador.
 - [x] Listado de usuarios: Admin\UserController@index, ruta admin.users.index protegida con auth, verified y role:Administrador.
 - [x] Página resources/js/pages/admin/users/Index.vue con tabla, roles y paginación.
+- [x] Refactorizar Index.vue con componentes shadcn-vue (se agregó el componente table).
 - [ ] Crear y editar usuarios con asignación de roles.
 - [ ] Eliminar usuarios con reglas de seguridad.
 - [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
 - [ ] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
-## 5. Próximas tareas
+## 5. Etapas del módulo de usuarios
 
-1. Etapa C: crear y editar usuarios, incluyendo asignación de roles (FormRequest, validaciones, formulario Vue).
+| Etapa | Alcance | Estado |
+|---|---|---|
+| A | Roles, relación User - Role y autorización por middleware | Completada |
+| B | Listado de usuarios (controlador, ruta y página Index.vue con shadcn-vue) | Completada |
+| C | Crear y editar usuarios con asignación de roles | Pendiente |
+| D | Eliminar usuarios con reglas de seguridad | Pendiente |
+
+Pasos de la Etapa C:
+
+- [ ] C.1 Backend: rutas, FormRequest y métodos create, store, edit y update del controlador.
+- [ ] C.2 Formulario Vue: páginas de crear y editar con un componente de formulario compartido.
+- [ ] C.3 Integración: botones "Nuevo usuario" y "Editar" en el listado, y verificación completa.
+
+## 6. Próximas tareas
+
+1. Etapa C: crear y editar usuarios, incluyendo asignación de roles (pasos C.1 a C.3).
 2. Etapa D: eliminar usuarios con reglas (por ejemplo, no borrar al último administrador ni a uno mismo).
 3. Agregar el enlace de usuarios a la navegación.
 4. Continuar con el módulo de clientes.
 5. Desarrollar el catálogo de productos.
 6. Implementar inventario.
 
-## 6. Punto de continuación
+## 7. Punto de continuación
 
-Retomar en la Etapa C de la gestión de usuarios: crear y editar usuarios con asignación de roles. No avanzar a la Etapa D hasta verificar la C.
+Retomar en la Etapa C, paso C.1 (backend de crear y editar usuarios). No avanzar a la Etapa D hasta verificar la Etapa C completa.
 
-Para esta etapa se necesitan las rutas Wayfinder de `admin/users` (se generan con `php artisan wayfinder:generate`). Antes de escribir los formularios conviene revisar con `Get-ChildItem resources/js/components/ui` qué componentes de formulario trae el starter kit.
+Para empezar C.1 se necesita la salida de `php artisan route:list --name=admin.users` y el contenido de `app/Http/Controllers/Admin/UserController.php`. Antes de C.2, generar las rutas Wayfinder de `admin/users` con `php artisan wayfinder:generate`.
+
+Componentes de formulario disponibles en `resources/js/components/ui`: input, label, select, checkbox, sonner.

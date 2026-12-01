@@ -1,5 +1,15 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { dashboard } from '@/routes';
 import { index } from '@/routes/admin/users';
 
@@ -48,34 +58,32 @@ defineOptions({
         </div>
 
         <div
-            class="overflow-x-auto rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
+            class="rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
         >
-            <table class="w-full text-left text-sm">
-                <thead class="border-b border-sidebar-border/70 text-muted-foreground dark:border-sidebar-border">
-                    <tr>
-                        <th class="px-4 py-3 font-medium">Nombre</th>
-                        <th class="px-4 py-3 font-medium">Correo</th>
-                        <th class="px-4 py-3 font-medium">Roles</th>
-                        <th class="px-4 py-3 font-medium">Creado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr
-                        v-for="user in users.data"
-                        :key="user.id"
-                        class="border-b border-sidebar-border/70 last:border-0 dark:border-sidebar-border"
-                    >
-                        <td class="px-4 py-3 font-medium">{{ user.name }}</td>
-                        <td class="px-4 py-3">{{ user.email }}</td>
-                        <td class="px-4 py-3">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Nombre</TableHead>
+                        <TableHead>Correo</TableHead>
+                        <TableHead>Roles</TableHead>
+                        <TableHead>Creado</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    <TableRow v-for="user in users.data" :key="user.id">
+                        <TableCell class="font-medium">
+                            {{ user.name }}
+                        </TableCell>
+                        <TableCell>{{ user.email }}</TableCell>
+                        <TableCell>
                             <div class="flex flex-wrap gap-1">
-                                <span
+                                <Badge
                                     v-for="role in user.roles"
                                     :key="role"
-                                    class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium"
+                                    variant="secondary"
                                 >
                                     {{ role }}
-                                </span>
+                                </Badge>
                                 <span
                                     v-if="user.roles.length === 0"
                                     class="text-xs text-muted-foreground"
@@ -83,13 +91,22 @@ defineOptions({
                                     Sin rol
                                 </span>
                             </div>
-                        </td>
-                        <td class="px-4 py-3 text-muted-foreground">
+                        </TableCell>
+                        <TableCell class="text-muted-foreground">
                             {{ user.created_at }}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                        </TableCell>
+                    </TableRow>
+
+                    <TableRow v-if="users.data.length === 0">
+                        <TableCell
+                            colspan="4"
+                            class="py-6 text-center text-muted-foreground"
+                        >
+                            No hay usuarios registrados.
+                        </TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
         </div>
 
         <div class="flex items-center justify-between text-sm">
@@ -98,20 +115,22 @@ defineOptions({
                 {{ users.total }}
             </span>
             <div class="flex gap-2">
-                <Link
+                <Button
                     v-if="users.prev_page_url"
-                    :href="users.prev_page_url"
-                    class="rounded-md border px-3 py-1.5 hover:bg-muted"
+                    variant="outline"
+                    size="sm"
+                    as-child
                 >
-                    Anterior
-                </Link>
-                <Link
+                    <Link :href="users.prev_page_url">Anterior</Link>
+                </Button>
+                <Button
                     v-if="users.next_page_url"
-                    :href="users.next_page_url"
-                    class="rounded-md border px-3 py-1.5 hover:bg-muted"
+                    variant="outline"
+                    size="sm"
+                    as-child
                 >
-                    Siguiente
-                </Link>
+                    <Link :href="users.next_page_url">Siguiente</Link>
+                </Button>
             </div>
         </div>
     </div>

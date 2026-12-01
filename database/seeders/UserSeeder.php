@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use App\Models\Role;
 
 class UserSeeder extends Seeder
 {
@@ -13,11 +14,13 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::updateOrCreate([
-            'email' => 'admin@casanativa.test',
-        ], [
-            'name' => 'Admin Casa Nativa',
-            'password' => bcrypt('admin123'),
-        ]);
+        $roles = Role::all();
+        $users = User::factory()->count(10)->create();
+
+        foreach ($users as $user) {
+            $user->roles()->attach(
+                $roles->random(rand(1, min(3, $roles->count())))->modelKeys()
+            );
+        }
     }
 }

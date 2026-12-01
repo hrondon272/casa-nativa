@@ -75,3 +75,11 @@ Generar las URLs del frontend con Wayfinder (importando desde `@/routes`) y tipa
 
 Motivo:
 Evitar URLs escritas a mano, detectar desajustes entre backend y frontend en tiempo de desarrollo y no exponer datos innecesarios en la página.
+
+## 10. Componentes de interfaz
+
+Decisión:
+Utilizar los componentes shadcn-vue (Reka UI + Tailwind) que trae el starter kit en `resources/js/components/ui`. Cuando falte un componente, agregarlo con el CLI (`npx shadcn-vue@latest add <componente>`) en lugar de instalar otra biblioteca de UI. No escribir HTML puro para tablas, formularios, etiquetas ni diálogos si existe el componente.
+
+Motivo:
+Se descartaron PrimeVue 5 (licencia comercial o Community con clave), Vuetify (estilo Material y conflicto de capas CSS con Tailwind), Element Plus y Naive UI (habría que mantener un segundo sistema de diseño junto al del starter kit).

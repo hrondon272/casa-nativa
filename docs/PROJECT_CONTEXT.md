@@ -38,6 +38,7 @@ Vue.js será utilizado para construir la interfaz administrativa mediante Inerti
 - Inertia.js 3
 - TypeScript
 - Tailwind CSS 4
+- shadcn-vue (Reka UI)
 
 ### Inteligencia artificial e integraciones
 - OpenAI API
@@ -74,3 +75,4 @@ Vue.js será utilizado para construir la interfaz administrativa mediante Inerti
 - No permitir que la IA modifique directamente la base de datos.
 - No inventar precios, existencias ni políticas comerciales.
 - Mantener el código organizado por responsabilidades.
+- Usar los componentes de `resources/js/components/ui` en lugar de HTML puro; agregar los faltantes con el CLI de shadcn-vue.
