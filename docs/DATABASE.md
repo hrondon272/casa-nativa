@@ -24,6 +24,7 @@ Se utilizarán las convenciones nativas de Laravel:
 Tabla de usuarios del sistema. Utiliza la estructura original de Laravel y conserva la compatibilidad con Fortify.
 
 Campos principales:
+
 - id
 - name
 - email
@@ -41,6 +42,7 @@ Campos principales:
 Almacena las credenciales passkey (WebAuthn) de los usuarios. Es creada por el starter kit y utilizada por la autenticación con passkeys.
 
 Campos:
+
 - id
 - user_id
 - name
@@ -51,6 +53,7 @@ Campos:
 - updated_at
 
 Restricciones:
+
 - credential_id único.
 - user_id con clave foránea a users (eliminación en cascada).
 
@@ -59,6 +62,7 @@ Restricciones:
 Almacena los perfiles de acceso disponibles.
 
 Campos:
+
 - id
 - name
 - description
@@ -66,6 +70,7 @@ Campos:
 - updated_at
 
 Datos iniciales (RoleSeeder, idempotente mediante updateOrCreate por name):
+
 - Administrador
 - Vendedor
 - Asesor
@@ -75,6 +80,7 @@ Datos iniciales (RoleSeeder, idempotente mediante updateOrCreate por name):
 Tabla intermedia para establecer la relación muchos a muchos entre usuarios y roles.
 
 Campos:
+
 - id
 - user_id
 - role_id
@@ -82,24 +88,62 @@ Campos:
 - updated_at
 
 Restricciones:
+
 - Combinación user_id y role_id única.
 - user_id y role_id con clave foránea (eliminación en cascada).
 
 ## 4. Relaciones
 
 ### User
+
 - Pertenece a muchos roles.
 - Tiene muchas passkeys.
 
 ### Role
+
 - Pertenece a muchos usuarios.
 
 Relación User - Role implementada mediante belongsToMany de Eloquent con withTimestamps(). Verificada en ambas direcciones.
 
 ## 5. Tablas pendientes
 
-- customers
-- customer_addresses
+### customers
+
+- id
+- name (obligatorio)
+- phone (obligatorio, único, con indicativo del país)
+- email (opcional)
+- notes (opcional)
+- created_at
+- updated_at
+
+### customer_addresses
+
+- id
+- customer_id (clave foránea a customers, eliminación en cascada)
+- address (obligatorio)
+- city (obligatorio)
+- reference (opcional)
+- is_default (una sola dirección principal por cliente)
+- created_at
+- updated_at
+
+### deletion_audits
+
+Registro de usuarios y clientes eliminados. No usa created_at ni updated_at.
+
+- id
+- original_id (ID que tenía el usuario o cliente)
+- type (user o customer)
+- roles (roles que tenía el usuario; vacío para clientes)
+- name
+- email (opcional)
+- phone (opcional; los usuarios no tienen)
+- deleted_by (ID de quien eliminó, sin clave foránea; vacío si no hay usuario, por ejemplo desde consola)
+- deleted_at
+
+### Otras tablas
+
 - product_categories
 - products
 - product_images

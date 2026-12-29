@@ -4,7 +4,7 @@
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de desarrollo del módulo de administración. La base de roles y la autorización por middleware están verificadas, y el listado de usuarios funciona con los componentes shadcn-vue del starter kit.
+Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios están completadas y verificadas.
 
 ## 2. Entorno configurado
 
@@ -45,11 +45,13 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 - [x] Página resources/js/pages/admin/users/Index.vue con tabla, roles y paginación.
 - [x] Refactorizar Index.vue con componentes shadcn-vue (se agregó el componente table).
 - [x] Crear y editar usuarios con asignación de roles.
-- [ ] Eliminar usuarios con reglas de seguridad.
+- [x] Eliminar usuarios con reglas de seguridad.
 - [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
-- [ ] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
+- [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
-## 5. Etapas del módulo de usuarios
+## 5. Etapas por módulo
+
+### Etapas del módulo de usuarios
 
 | Etapa | Alcance                                                                   | Estado     |
 | ----- | ------------------------------------------------------------------------- | ---------- |
@@ -64,14 +66,24 @@ Pasos de la Etapa C:
 - [x] C.2 Formulario Vue: páginas de crear y editar con un componente de formulario compartido.
 - [x] C.3 Integración: botones "Nuevo usuario" y "Editar" en el listado, y verificación completa.
 
+### Etapas del módulo de clientes
+
+| Etapa | Alcance                                           | Estado    |
+| ----- | ------------------------------------------------- | --------- |
+| A     | Migraciones, modelos, relaciones y CustomerPolicy | Pendiente |
+| B     | Listado de clientes con búsqueda y paginación     | Pendiente |
+| C     | Crear y editar clientes con sus direcciones       | Pendiente |
+| D     | Eliminar clientes (solo Administrador)            | Pendiente |
+
 ## 6. Próximas tareas
 
-1. Continuar con el módulo de clientes.
-2. Desarrollar el catálogo de productos.
-3. Implementar inventario.
+1. Registrar la auditoría al eliminar usuarios (listado y perfil).
+2. Continuar con el módulo de clientes.
+3. Desarrollar el catálogo de productos.
+4. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar con el módulo de clientes: definir sus etapas y las tablas `customers` y `customer_addresses`.
+Retomar con la auditoría de eliminación de usuarios: tabla `deletion_audits`, evento, listener y pruebas. Después, Etapa A del módulo de clientes.
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.

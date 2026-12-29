@@ -114,3 +114,27 @@ Al generar las rutas a mano, usar `php artisan wayfinder:generate --with-form`.
 
 Motivo:
 Los componentes del starter kit usan las variantes `.form()`.
+
+## 15. Permisos del módulo de clientes
+
+Decisión:
+El Administrador puede ver, crear, editar y eliminar clientes. El Vendedor y el Asesor pueden ver, crear y editar, pero no eliminar. Los permisos se aplicarán con una Policy (CustomerPolicy).
+
+Motivo:
+Permitir que el equipo comercial y de atención gestione clientes, reservando la eliminación al administrador.
+
+## 16. Auditoría de eliminaciones
+
+Decisión:
+Eliminar usuarios y clientes de forma definitiva (sin borrado lógico) y registrar cada eliminación en la tabla deletion_audits mediante eventos y listeners de Laravel. El evento se dispara antes de eliminar, para alcanzar a leer los roles. El listener es síncrono (sin cola) y se ejecuta en la misma transacción que la eliminación. En la eliminación desde el perfil, deleted_by es el propio usuario. Las eliminaciones se hacen sobre el modelo, no con consultas masivas, porque estas no disparan eventos. Cuando existan pedidos, no se podrá eliminar un cliente que tenga pedidos ni un usuario que tenga pedidos asociados (por ejemplo, como vendedor o asesor). La restricción se aplicará con claves foráneas restrictivas y una validación en Laravel con un mensaje claro.
+
+Motivo:
+Conservar quién fue eliminado, cuándo y por quién, separando la auditoría de los controladores.
+
+## 17. Cancelación de pedidos
+
+Decisión:
+Los pedidos no se eliminan, se cancelan. Manejarán estados, y los cambios de estado (quién y cuándo) se registrarán en order_status_histories. No requieren registro en deletion_audits.
+
+Motivo:
+Conservar el historial comercial, de inventario y de clientes.
