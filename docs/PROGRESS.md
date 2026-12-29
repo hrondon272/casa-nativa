@@ -4,7 +4,7 @@
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios están completadas y verificadas.
+Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios y la Etapa A del módulo de clientes están completadas y verificadas.
 
 ## 2. Entorno configurado
 
@@ -31,6 +31,8 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Crear y ejecutar RoleSeeder (roles: Administrador, Vendedor, Asesor).
 - [x] Documentar tabla passkeys en DATABASE.md.
 - [x] Crear y ejecutar migración deletion_audits.
+- [x] Crear y ejecutar migraciones customers y customer_addresses (verificadas: índice único phone_country_code + phone y clave foránea con cascada).
+- [x] Crear modelos Customer y CustomerAddress, sus factories y relaciones (verificadas en tinker).
 
 ## 4. Administración
 
@@ -48,7 +50,8 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Crear y editar usuarios con asignación de roles.
 - [x] Eliminar usuarios con reglas de seguridad.
 - [x] Auditoría de eliminación de usuarios con evento y listener (listado y perfil).
-- [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
+- [x] CustomerPolicy según la decisión 15 (4 pruebas Pest en CustomerPolicyTest).
+- [ ] Policies para los demás recursos de negocio (productos, pedidos).
 - [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
 ## 5. Etapas por módulo
@@ -70,12 +73,12 @@ Pasos de la Etapa C:
 
 ### Etapas del módulo de clientes
 
-| Etapa | Alcance                                           | Estado    |
-| ----- | ------------------------------------------------- | --------- |
-| A     | Migraciones, modelos, relaciones y CustomerPolicy | Pendiente |
-| B     | Listado de clientes con búsqueda y paginación     | Pendiente |
-| C     | Crear y editar clientes con sus direcciones       | Pendiente |
-| D     | Eliminar clientes (solo Administrador)            | Pendiente |
+| Etapa | Alcance                                           | Estado     |
+| ----- | ------------------------------------------------- | ---------- |
+| A     | Migraciones, modelos, relaciones y CustomerPolicy | Completada |
+| B     | Listado de clientes con búsqueda y paginación     | Pendiente  |
+| C     | Crear y editar clientes con sus direcciones       | Pendiente  |
+| D     | Eliminar clientes (solo Administrador)            | Pendiente  |
 
 ## 6. Próximas tareas
 
@@ -85,6 +88,6 @@ Pasos de la Etapa C:
 
 ## 7. Punto de continuación
 
-Retomar con la Etapa A del módulo de clientes: migraciones, modelos, relaciones y CustomerPolicy.
+Retomar con la Etapa B del módulo de clientes: listado de clientes con búsqueda y paginación.
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.

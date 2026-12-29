@@ -138,3 +138,11 @@ Los pedidos no se eliminan, se cancelan. Manejarán estados, y los cambios de es
 
 Motivo:
 Conservar el historial comercial, de inventario y de clientes.
+
+## 18. Teléfono de clientes
+
+Decisión:
+Guardar el indicativo del país y el número en columnas separadas (phone_country_code y phone), solo con dígitos y con restricción única sobre ambas.
+
+Motivo:
+Por ahora la operación es nacional (Colombia), pero así queda preparada para otros países.

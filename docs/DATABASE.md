@@ -92,30 +92,20 @@ Restricciones:
 - Combinación user_id y role_id única.
 - user_id y role_id con clave foránea (eliminación en cascada).
 
-## 4. Relaciones
-
-### User
-
-- Pertenece a muchos roles.
-- Tiene muchas passkeys.
-
-### Role
-
-- Pertenece a muchos usuarios.
-
-Relación User - Role implementada mediante belongsToMany de Eloquent con withTimestamps(). Verificada en ambas direcciones.
-
-## 5. Tablas pendientes
-
 ### customers
 
 - id
 - name (obligatorio)
-- phone (obligatorio, único, con indicativo del país)
+- phone_country_code (obligatorio, solo dígitos, por defecto 57)
+- phone (obligatorio, solo dígitos)
 - email (opcional)
 - notes (opcional)
 - created_at
 - updated_at
+
+Restricciones:
+
+- Combinación phone_country_code y phone única.
 
 ### customer_addresses
 
@@ -124,7 +114,7 @@ Relación User - Role implementada mediante belongsToMany de Eloquent con withTi
 - address (obligatorio)
 - city (obligatorio)
 - reference (opcional)
-- is_default (una sola dirección principal por cliente)
+- is_default (por defecto falso; una sola dirección principal por cliente, regla pendiente de implementar en Laravel)
 - created_at
 - updated_at
 
@@ -142,7 +132,28 @@ Registro de usuarios y clientes eliminados. No usa created_at ni updated_at.
 - deleted_by (ID de quien eliminó, sin clave foránea; vacío si no hay usuario, por ejemplo desde consola)
 - deleted_at
 
-### Otras tablas
+## 4. Relaciones
+
+### User
+
+- Pertenece a muchos roles.
+- Tiene muchas passkeys.
+
+### Role
+
+- Pertenece a muchos usuarios.
+
+Relación User - Role implementada mediante belongsToMany de Eloquent con withTimestamps(). Verificada en ambas direcciones.
+
+### Customer
+
+- Tiene muchas direcciones (addresses).
+
+### CustomerAddress
+
+- Pertenece a un cliente (customer).
+
+## 5. Tablas pendientes
 
 - product_categories
 - products
