@@ -30,6 +30,7 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Crear modelo Role.
 - [x] Crear y ejecutar RoleSeeder (roles: Administrador, Vendedor, Asesor).
 - [x] Documentar tabla passkeys en DATABASE.md.
+- [x] Crear y ejecutar migración deletion_audits.
 
 ## 4. Administración
 
@@ -46,6 +47,7 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Refactorizar Index.vue con componentes shadcn-vue (se agregó el componente table).
 - [x] Crear y editar usuarios con asignación de roles.
 - [x] Eliminar usuarios con reglas de seguridad.
+- [x] Auditoría de eliminación de usuarios con evento y listener (listado y perfil).
 - [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
 - [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
@@ -77,13 +79,12 @@ Pasos de la Etapa C:
 
 ## 6. Próximas tareas
 
-1. Registrar la auditoría al eliminar usuarios (listado y perfil).
-2. Continuar con el módulo de clientes.
-3. Desarrollar el catálogo de productos.
-4. Implementar inventario.
+1. Continuar con el módulo de clientes.
+2. Desarrollar el catálogo de productos.
+3. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar con la auditoría de eliminación de usuarios: tabla `deletion_audits`, evento, listener y pruebas. Después, Etapa A del módulo de clientes.
+Retomar con la Etapa A del módulo de clientes: migraciones, modelos, relaciones y CustomerPolicy.
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.

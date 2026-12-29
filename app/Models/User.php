@@ -15,6 +15,7 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\DB;
+use App\Events\UserDeleting;
 
 /**
  * @property int $id
@@ -49,6 +50,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
         ];
     }
+
+    protected $dispatchesEvents = [
+        'deleting' => UserDeleting::class,
+    ];
 
     public function roles(): BelongsToMany
     {

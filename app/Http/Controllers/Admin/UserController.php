@@ -11,6 +11,7 @@ use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\Role;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -79,7 +80,7 @@ class UserController extends Controller
     {
         abort_if($request->user()->is($user), 403, 'No puedes eliminar tu propia cuenta desde aquí.');
 
-        $user->delete();
+        DB::transaction(fn() => $user->delete());
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Usuario eliminado.']);
 
