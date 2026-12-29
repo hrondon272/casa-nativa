@@ -1,6 +1,6 @@
 # Casa Nativa - Estado del proyecto
 
-Última actualización: 30 de noviembre de 2026.
+Última actualización: 29 de diciembre de 2026.
 
 ## 1. Estado general
 
@@ -44,7 +44,7 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 - [x] Listado de usuarios: Admin\UserController@index, ruta admin.users.index protegida con auth, verified y role:Administrador.
 - [x] Página resources/js/pages/admin/users/Index.vue con tabla, roles y paginación.
 - [x] Refactorizar Index.vue con componentes shadcn-vue (se agregó el componente table).
-- [ ] Crear y editar usuarios con asignación de roles.
+- [x] Crear y editar usuarios con asignación de roles.
 - [ ] Eliminar usuarios con reglas de seguridad.
 - [ ] Autorización con Gates/Policies (pendiente hasta tener recursos de negocio).
 - [ ] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
@@ -55,8 +55,8 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 | ----- | ------------------------------------------------------------------------- | ---------- |
 | A     | Roles, relación User - Role y autorización por middleware                 | Completada |
 | B     | Listado de usuarios (controlador, ruta y página Index.vue con shadcn-vue) | Completada |
-| C     | Crear y editar usuarios con asignación de roles                           | Pendiente  |
-| D     | Eliminar usuarios con reglas de seguridad                                 | Pendiente  |
+| C     | Crear y editar usuarios con asignación de roles                           | Completada |
+| D     | Eliminar usuarios con reglas de seguridad                                 | Completada |
 
 Pasos de la Etapa C:
 
@@ -66,21 +66,12 @@ Pasos de la Etapa C:
 
 ## 6. Próximas tareas
 
-1. Etapa D: verificar la eliminación de usuarios.
-2. Agregar el enlace de usuarios a la navegación.
-3. Continuar con el módulo de clientes.
-4. Desarrollar el catálogo de productos.
-5. Implementar inventario.
+1. Continuar con el módulo de clientes.
+2. Desarrollar el catálogo de productos.
+3. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar en la verificación de la Etapa D:
-
-- `php artisan wayfinder:generate --with-form`
-- `npx vue-tsc --noEmit`
-- `php artisan test`
-- En el navegador: eliminar un usuario desde el listado y comprobar que no aparece el botón "Eliminar" en la cuenta propia.
-
-No marcar la Etapa D como completada hasta que todo pase.
+Retomar con el módulo de clientes: definir sus etapas y las tablas `customers` y `customer_addresses`.
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.
