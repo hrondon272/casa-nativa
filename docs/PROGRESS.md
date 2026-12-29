@@ -51,32 +51,36 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. La base 
 
 ## 5. Etapas del módulo de usuarios
 
-| Etapa | Alcance | Estado |
-|---|---|---|
-| A | Roles, relación User - Role y autorización por middleware | Completada |
-| B | Listado de usuarios (controlador, ruta y página Index.vue con shadcn-vue) | Completada |
-| C | Crear y editar usuarios con asignación de roles | Pendiente |
-| D | Eliminar usuarios con reglas de seguridad | Pendiente |
+| Etapa | Alcance                                                                   | Estado     |
+| ----- | ------------------------------------------------------------------------- | ---------- |
+| A     | Roles, relación User - Role y autorización por middleware                 | Completada |
+| B     | Listado de usuarios (controlador, ruta y página Index.vue con shadcn-vue) | Completada |
+| C     | Crear y editar usuarios con asignación de roles                           | Pendiente  |
+| D     | Eliminar usuarios con reglas de seguridad                                 | Pendiente  |
 
 Pasos de la Etapa C:
 
-- [ ] C.1 Backend: rutas, FormRequest y métodos create, store, edit y update del controlador.
-- [ ] C.2 Formulario Vue: páginas de crear y editar con un componente de formulario compartido.
-- [ ] C.3 Integración: botones "Nuevo usuario" y "Editar" en el listado, y verificación completa.
+- [x] C.1 Backend: rutas, FormRequest y métodos create, store, edit y update del controlador.
+- [x] C.2 Formulario Vue: páginas de crear y editar con un componente de formulario compartido.
+- [x] C.3 Integración: botones "Nuevo usuario" y "Editar" en el listado, y verificación completa.
 
 ## 6. Próximas tareas
 
-1. Etapa C: crear y editar usuarios, incluyendo asignación de roles (pasos C.1 a C.3).
-2. Etapa D: eliminar usuarios con reglas (por ejemplo, no borrar al último administrador ni a uno mismo).
-3. Agregar el enlace de usuarios a la navegación.
-4. Continuar con el módulo de clientes.
-5. Desarrollar el catálogo de productos.
-6. Implementar inventario.
+1. Etapa D: verificar la eliminación de usuarios.
+2. Agregar el enlace de usuarios a la navegación.
+3. Continuar con el módulo de clientes.
+4. Desarrollar el catálogo de productos.
+5. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar en la Etapa C, paso C.1 (backend de crear y editar usuarios). No avanzar a la Etapa D hasta verificar la Etapa C completa.
+Retomar en la verificación de la Etapa D:
 
-Para empezar C.1 se necesita la salida de `php artisan route:list --name=admin.users` y el contenido de `app/Http/Controllers/Admin/UserController.php`. Antes de C.2, generar las rutas Wayfinder de `admin/users` con `php artisan wayfinder:generate`.
+- `php artisan wayfinder:generate --with-form`
+- `npx vue-tsc --noEmit`
+- `php artisan test`
+- En el navegador: eliminar un usuario desde el listado y comprobar que no aparece el botón "Eliminar" en la cuenta propia.
 
-Componentes de formulario disponibles en `resources/js/components/ui`: input, label, select, checkbox, sonner.
+No marcar la Etapa D como completada hasta que todo pase.
+
+Para levantar el entorno basta con `composer run dev` en una sola terminal.

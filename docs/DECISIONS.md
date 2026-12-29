@@ -1,4 +1,3 @@
-
 # Casa Nativa - Decisiones técnicas
 
 ## 1. Arquitectura monolítica
@@ -83,3 +82,35 @@ Utilizar los componentes shadcn-vue (Reka UI + Tailwind) que trae el starter kit
 
 Motivo:
 Se descartaron PrimeVue 5 (licencia comercial o Community con clave), Vuetify (estilo Material y conflicto de capas CSS con Tailwind), Element Plus y Naive UI (habría que mantener un segundo sistema de diseño junto al del starter kit).
+
+## 11. Gestión de usuarios
+
+Decisión:
+La contraseña es obligatoria al crear y opcional al editar (si va vacía, se conserva). Los usuarios creados por un administrador quedan con el correo verificado. Cada usuario debe tener al menos un rol. Un administrador no puede quitarse a sí mismo el rol Administrador, pero sí puede ponerlo o quitarlo a otros usuarios.
+
+Motivo:
+Permitir que los usuarios nuevos ingresen sin verificación adicional y evitar que un administrador pierda su propio acceso.
+
+## 12. Pruebas automáticas
+
+Decisión:
+Escribir las pruebas con Pest, usando una base de datos SQLite en memoria (configurada en phpunit.xml).
+
+Motivo:
+Verificar cada paso sin afectar la base de datos casa_nativa.
+
+## 13. Eliminación de usuarios
+
+Decisión:
+Un administrador no puede eliminarse a sí mismo desde el módulo de usuarios. El último administrador tampoco puede borrar su cuenta desde Configuración → Perfil.
+
+Motivo:
+Garantizar que el sistema conserve al menos un administrador.
+
+## 14. Generación manual de rutas Wayfinder
+
+Decisión:
+Al generar las rutas a mano, usar `php artisan wayfinder:generate --with-form`.
+
+Motivo:
+Los componentes del starter kit usan las variantes `.form()`.

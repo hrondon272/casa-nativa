@@ -14,6 +14,7 @@ use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @property int $id
@@ -62,5 +63,28 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function hasAnyRole(array $roles): bool
     {
         return $this->roles()->whereIn('name', $roles)->exists();
+    }
+
+    public static function saveUser($data): void
+    {
+        DB::transaction(function () use ($data) {
+            $user = self::create($data);
+            $user->forceFill(['email_verified_at' => now()])->save();
+            $user->roles()->sync($data['roles']);
+        });
+    }
+
+    public function updateUser($data, $user): void
+    {
+        DB::transaction(function () use ($user, $data) {
+            $user->update($data);
+            $user->roles()->sync($data['roles']);
+        });
+    }
+
+    public function isLastAdmin(): bool
+    {
+        return $this->hasRole('Administrador')
+            && self::whereHas('roles', fn($query) => $query->where('name', 'Administrador'))->count() === 1;
     }
 }
