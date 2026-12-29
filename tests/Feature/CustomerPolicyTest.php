@@ -10,7 +10,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(fn() => $this->seed(RoleSeeder::class));
 
-test('permisos sobre clientes según el rol', function (string $role, bool $canDelete) {
+it('aplica los permisos sobre clientes según el rol', function (string $role, bool $canDelete) {
     $user = User::factory()->create();
     $user->roles()->attach(Role::where('name', $role)->value('id'));
     $customer = Customer::factory()->create();
@@ -26,6 +26,6 @@ test('permisos sobre clientes según el rol', function (string $role, bool $canD
             ['Asesor', false],
         ]);
 
-test('un usuario sin rol no accede a clientes', function () {
+it('niega el acceso a clientes a un usuario sin rol', function () {
     expect(User::factory()->create()->can('viewAny', Customer::class))->toBeFalse();
 });

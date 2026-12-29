@@ -4,7 +4,7 @@
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios y la Etapa A del módulo de clientes están completadas y verificadas.
+Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios y las etapas A y B del módulo de clientes están completadas y verificadas.
 
 ## 2. Entorno configurado
 
@@ -51,6 +51,10 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Eliminar usuarios con reglas de seguridad.
 - [x] Auditoría de eliminación de usuarios con evento y listener (listado y perfil).
 - [x] CustomerPolicy según la decisión 15 (4 pruebas Pest en CustomerPolicyTest).
+- [x] Listado de clientes: Admin\CustomerController@index, ruta admin.customers.index protegida con auth, verified y CustomerPolicy.
+- [x] Página resources/js/pages/admin/customers/Index.vue con tabla, búsqueda (nombre, correo o teléfono) y paginación.
+- [x] Enlace "Clientes" en la barra lateral (visible según CustomerPolicy, mediante auth.canViewCustomers).
+- [x] Pruebas del listado en CustomerListTest (10 pruebas Pest) y verificación en el navegador.
 - [ ] Policies para los demás recursos de negocio (productos, pedidos).
 - [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
@@ -76,7 +80,7 @@ Pasos de la Etapa C:
 | Etapa | Alcance                                           | Estado     |
 | ----- | ------------------------------------------------- | ---------- |
 | A     | Migraciones, modelos, relaciones y CustomerPolicy | Completada |
-| B     | Listado de clientes con búsqueda y paginación     | Pendiente  |
+| B     | Listado de clientes con búsqueda y paginación     | Completada |
 | C     | Crear y editar clientes con sus direcciones       | Pendiente  |
 | D     | Eliminar clientes (solo Administrador)            | Pendiente  |
 
@@ -88,6 +92,6 @@ Pasos de la Etapa C:
 
 ## 7. Punto de continuación
 
-Retomar con la Etapa B del módulo de clientes: listado de clientes con búsqueda y paginación.
+Retomar con la Etapa C del módulo de clientes: crear y editar clientes con sus direcciones.
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.

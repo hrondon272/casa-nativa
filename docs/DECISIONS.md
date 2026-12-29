@@ -94,7 +94,7 @@ Permitir que los usuarios nuevos ingresen sin verificación adicional y evitar q
 ## 12. Pruebas automáticas
 
 Decisión:
-Escribir las pruebas con Pest, usando una base de datos SQLite en memoria (configurada en phpunit.xml).
+Escribir las pruebas con Pest, usando una base de datos SQLite en memoria (configurada en phpunit.xml). Los casos se escriben con it().
 
 Motivo:
 Verificar cada paso sin afectar la base de datos casa_nativa.
