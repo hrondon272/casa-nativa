@@ -146,3 +146,11 @@ Guardar el indicativo del país y el número en columnas separadas (phone_countr
 
 Motivo:
 Por ahora la operación es nacional (Colombia), pero así queda preparada para otros países.
+
+## 19. Direcciones de clientes
+
+Decisión:
+Un cliente puede guardarse sin direcciones. Si tiene direcciones, exactamente una es la principal; si no se marca ninguna, lo será la primera. La regla se aplica en Laravel, dentro de una transacción.
+
+Motivo:
+Por WhatsApp puede que al inicio solo se conozcan el nombre y el teléfono, y los pedidos necesitarán una dirección principal sin ambigüedad.

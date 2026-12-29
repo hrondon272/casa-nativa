@@ -13,7 +13,8 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { dashboard } from "@/routes";
-import { index } from "@/routes/admin/customers";
+import { create, edit, index } from "@/routes/admin/customers";
+import DeleteCustomerDialog from "@/components/admin/customers/DeleteCustomerDialog.vue";
 
 interface CustomerRow {
     id: number;
@@ -34,6 +35,7 @@ interface Paginated<T> {
 const props = defineProps<{
     customers: Paginated<CustomerRow>;
     filters: { search: string };
+    canDelete: boolean;
 }>();
 
 defineOptions({
@@ -66,9 +68,14 @@ watchDebounced(
     <div class="flex h-full flex-1 flex-col gap-4 p-4">
         <div class="flex items-center justify-between">
             <h1 class="text-xl font-semibold">Clientes</h1>
-            <span class="text-sm text-muted-foreground"
-                >{{ customers.total }} en total</span
-            >
+            <div class="flex items-center gap-3">
+                <span class="text-sm text-muted-foreground"
+                    >{{ customers.total }} en total</span
+                >
+                <Button size="sm" as-child>
+                    <Link :href="create()">Nuevo cliente</Link>
+                </Button>
+            </div>
         </div>
 
         <Input
@@ -88,6 +95,7 @@ watchDebounced(
                         <TableHead>Nombre</TableHead>
                         <TableHead>Teléfono</TableHead>
                         <TableHead>Correo</TableHead>
+                        <TableHead class="text-right">Acciones</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -102,11 +110,20 @@ watchDebounced(
                         <TableCell class="text-muted-foreground">
                             {{ customer.email ?? "Sin correo" }}
                         </TableCell>
+                        <TableCell class="text-right">
+                            <Button variant="outline" size="sm" as-child>
+                                <Link :href="edit(customer.id)">Editar</Link>
+                            </Button>
+                            <DeleteCustomerDialog
+                                v-if="canDelete"
+                                :customer="customer"
+                            />
+                        </TableCell>
                     </TableRow>
 
                     <TableRow v-if="customers.data.length === 0">
                         <TableCell
-                            colspan="3"
+                            colspan="4"
                             class="py-6 text-center text-muted-foreground"
                         >
                             {{

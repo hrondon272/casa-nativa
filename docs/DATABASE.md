@@ -114,7 +114,7 @@ Restricciones:
 - address (obligatorio)
 - city (obligatorio)
 - reference (opcional)
-- is_default (por defecto falso; una sola dirección principal por cliente, regla pendiente de implementar en Laravel)
+- is_default (por defecto falso; si el cliente tiene direcciones, exactamente una es la principal; la regla se aplica en Laravel, ver decisión 19)
 - created_at
 - updated_at
 

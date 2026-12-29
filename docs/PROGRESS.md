@@ -4,7 +4,7 @@
 
 ## 1. Estado general
 
-Proyecto en etapa inicial de desarrollo del módulo de administración. Las etapas A a D del módulo de usuarios y las etapas A y B del módulo de clientes están completadas y verificadas.
+Proyecto en etapa inicial de desarrollo del módulo de administración. Los módulos de usuarios y de clientes (etapas A a D de cada uno) están completados y verificados.
 
 ## 2. Entorno configurado
 
@@ -55,6 +55,14 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Las etap
 - [x] Página resources/js/pages/admin/customers/Index.vue con tabla, búsqueda (nombre, correo o teléfono) y paginación.
 - [x] Enlace "Clientes" en la barra lateral (visible según CustomerPolicy, mediante auth.canViewCustomers).
 - [x] Pruebas del listado en CustomerListTest (10 pruebas Pest) y verificación en el navegador.
+- [x] Crear y editar clientes: CustomerRequest, acción SaveCustomer y métodos create, store, edit y update de CustomerController.
+- [x] Formulario CustomerForm.vue (componente textarea), páginas Create.vue y Edit.vue y tipo en resources/js/types/customer.ts.
+- [x] Botones "Nuevo cliente" y "Editar" en el listado.
+- [x] Regla de dirección principal según la decisión 19.
+- [x] Pruebas de guardado en CustomerSaveTest (8 pruebas Pest) y verificación en el navegador.
+- [x] Eliminar clientes (solo Administrador): CustomerController@destroy, DeleteCustomerDialog.vue y avisos al crear, editar y eliminar.
+- [x] Auditoría de eliminación de clientes: evento CustomerDeleting y listener RecordCustomerDeletionAudit.
+- [x] Pruebas de eliminación en CustomerDeleteTest y verificación en el navegador.
 - [ ] Policies para los demás recursos de negocio (productos, pedidos).
 - [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
@@ -81,17 +89,18 @@ Pasos de la Etapa C:
 | ----- | ------------------------------------------------- | ---------- |
 | A     | Migraciones, modelos, relaciones y CustomerPolicy | Completada |
 | B     | Listado de clientes con búsqueda y paginación     | Completada |
-| C     | Crear y editar clientes con sus direcciones       | Pendiente  |
-| D     | Eliminar clientes (solo Administrador)            | Pendiente  |
+| C     | Crear y editar clientes con sus direcciones       | Completada |
+| D     | Eliminar clientes (solo Administrador)            | Completada |
 
 ## 6. Próximas tareas
 
-1. Continuar con el módulo de clientes.
-2. Desarrollar el catálogo de productos.
-3. Implementar inventario.
+1. Desarrollar el catálogo de productos.
+2. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar con la Etapa C del módulo de clientes: crear y editar clientes con sus direcciones.
+Retomar con el catálogo de productos. Antes de programar, definir sus etapas, tablas y permisos.
+
+Pendiente para cuando existan pedidos: impedir la eliminación de clientes o usuarios con pedidos asociados (decisión 16).
 
 Para levantar el entorno basta con `composer run dev` en una sola terminal.

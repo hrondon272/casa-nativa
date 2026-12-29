@@ -22,8 +22,9 @@ Route::middleware(['auth', 'verified'])
         Route::prefix('admin')
             ->name('admin.')
             ->group(function () {
-                Route::get('customers', [CustomerController::class, 'index'])
-                    ->name('customers.index');
+                Route::resource('customers', CustomerController::class)
+                    ->except(['show'])
+                    ->names(['customers']);
             });
     });
 
