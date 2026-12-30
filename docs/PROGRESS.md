@@ -1,6 +1,6 @@
 # Casa Nativa - Estado del proyecto
 
-Última actualización: 29 de diciembre de 2026.
+Última actualización: 30 de diciembre de 2026.
 
 ## 1. Estado general
 
@@ -63,7 +63,12 @@ Proyecto en etapa inicial de desarrollo del módulo de administración. Los mód
 - [x] Eliminar clientes (solo Administrador): CustomerController@destroy, DeleteCustomerDialog.vue y avisos al crear, editar y eliminar.
 - [x] Auditoría de eliminación de clientes: evento CustomerDeleting y listener RecordCustomerDeletionAudit.
 - [x] Pruebas de eliminación en CustomerDeleteTest y verificación en el navegador.
-- [ ] Policies para los demás recursos de negocio (productos, pedidos).
+- [x] Migraciones, modelos, relaciones y factories del catálogo (verificados en tinker).
+- [x] ProductPolicy, CategoryPolicy y BusinessSettingPolicy (7 pruebas Pest en CatalogPolicyTest).
+- [x] Listado de productos (backend): Admin\ProductController@index, ruta admin.products.index y ProductListTest (5 pruebas Pest).
+- [ ] Página resources/js/pages/admin/products/Index.vue y tipo en resources/js/types/product.ts (por validar).
+- [ ] Enlace "Productos" en la barra lateral, mediante auth.canViewProducts (por validar).
+- [ ] Policies para los demás recursos de negocio (pedidos).
 - [x] Enlace "Usuarios" en la barra lateral (visible solo para administradores).
 
 ## 5. Etapas por módulo
@@ -92,16 +97,32 @@ Pasos de la Etapa C:
 | C     | Crear y editar clientes con sus direcciones       | Completada |
 | D     | Eliminar clientes (solo Administrador)            | Completada |
 
+### Etapas del módulo de catálogo de productos
+
+| Etapa | Alcance                                                                 | Estado     |
+| ----- | ----------------------------------------------------------------------- | ---------- |
+| A     | Migraciones, modelos, relaciones, factories y Policies                  | Completada |
+| B     | Listado de productos con búsqueda, filtro por categoría y paginación    | En curso   |
+| C     | Crear y editar productos, categorías e imágenes, y configurar la moneda | Pendiente  |
+| D     | Desactivar productos y categorías                                       | Pendiente  |
+
 ## 6. Próximas tareas
 
-- [ ] Instalar y verificar Laravel Telescope con base SQLite propia (decisión 20).
+- [x] Instalar y verificar Laravel Telescope con base SQLite propia (decisión 20).
 
 1. Desarrollar el catálogo de productos.
 2. Implementar inventario.
 
 ## 7. Punto de continuación
 
-Retomar con el catálogo de productos. Antes de programar, definir sus etapas, tablas y permisos.
+Etapa B del módulo de catálogo de productos en curso. Antes de avanzar a la Etapa C, validar la página del listado y el enlace de la barra lateral:
+
+- [ ] Las rutas están generadas (`php artisan wayfinder:generate --with-form`) y el componente select existe.
+- [ ] `canViewProducts` se comparte en HandleInertiaRequests y el enlace "Productos" aparece.
+- [ ] La página carga desde el navegador sin errores en la consola.
+- [ ] La búsqueda por nombre o SKU y el filtro por categoría funcionan, también combinados.
+- [ ] El precio se muestra con la moneda de la tienda.
+- [ ] La paginación funciona y conserva los filtros (requiere más de 10 productos).
 
 Pendiente para cuando existan pedidos: impedir la eliminación de clientes o usuarios con pedidos asociados (decisión 16).
 

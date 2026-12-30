@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { Link, usePage } from "@inertiajs/vue3";
-import { BookOpen, FolderGit2, LayoutGrid, Users, Contact } from "@lucide/vue";
+import {
+    BookOpen,
+    FolderGit2,
+    LayoutGrid,
+    Users,
+    Contact,
+    Package,
+} from "@lucide/vue";
 import { computed } from "vue";
 import { index as usersIndex } from "@/routes/admin/users";
 import { index as customersIndex } from "@/routes/admin/customers";
+import { index as productsIndex } from "@/routes/admin/products";
 import AppLogo from "@/components/AppLogo.vue";
 import NavFooter from "@/components/NavFooter.vue";
 import NavMain from "@/components/NavMain.vue";
@@ -33,6 +41,9 @@ const mainNavItems: NavItem[] = [
         : []),
     ...(page.props.auth.canViewCustomers
         ? [{ title: "Clientes", href: customersIndex(), icon: Contact }]
+        : []),
+    ...(page.props.auth.canViewProducts
+        ? [{ title: "Productos", href: productsIndex(), icon: Package }]
         : []),
 ];
 

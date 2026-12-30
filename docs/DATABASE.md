@@ -134,6 +134,16 @@ Registro de usuarios y clientes eliminados. No usa created_at ni updated_at.
 - deleted_by (ID de quien eliminó, sin clave foránea; vacío si no hay usuario, por ejemplo desde consola)
 - deleted_at
 
+### Catálogo y configuración
+
+- categories: id, name (único), description (opcional), is_active, created_at, updated_at.
+- products: id, sku (único), name, description (opcional), price (decimal 12,2), is_active, created_at, updated_at.
+- category_product: id, product_id, category_id, created_at, updated_at. Combinación product_id y category_id única; ambas con clave foránea.
+- product_images: id, product_id (clave foránea), path, is_primary, sort_order, created_at, updated_at.
+- business_settings: id, currency (COP o USD, por defecto COP), created_at, updated_at. Una sola fila para toda la tienda.
+
+Eliminación: al borrar un producto se borran sus imágenes y sus filas en category_product; una categoría con productos no se puede borrar (restrict).
+
 ## 4. Relaciones
 
 ### User
@@ -155,11 +165,13 @@ Relación User - Role implementada mediante belongsToMany de Eloquent con withTi
 
 - Pertenece a un cliente (customer).
 
+### Category y Product
+
+- Relación muchos a muchos (categories y products) con withTimestamps().
+- Product tiene muchas imágenes (ProductImage), ordenadas por sort_order.
+
 ## 5. Tablas pendientes
 
-- product_categories
-- products
-- product_images
 - inventory_movements
 - conversations
 - conversation_messages
@@ -173,7 +185,6 @@ Relación User - Role implementada mediante belongsToMany de Eloquent con withTi
 - order_items
 - order_status_histories
 - content_generations
-- business_settings
 - system_logs
 
 Estas tablas se implementarán progresivamente conforme avance el proyecto.
@@ -181,6 +192,6 @@ Estas tablas se implementarán progresivamente conforme avance el proyecto.
 ## 6. Consideraciones
 
 - Las operaciones de inventario deberán ejecutarse mediante transacciones.
-- Los pedidos conservarán una copia del nombre y precio del producto.
+- Los pedidos conservarán una copia del nombre y precio del producto, y de la moneda de la tienda.
 - Los mensajes de WhatsApp deberán permitir identificar eventos duplicados.
 - Las claves API se almacenarán en variables de entorno y no en la base de datos.

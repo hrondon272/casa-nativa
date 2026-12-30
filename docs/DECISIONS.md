@@ -162,3 +162,35 @@ Usar Laravel Telescope solo en el entorno local, instalado como dependencia de d
 
 Motivo:
 Depurar peticiones, consultas y errores sin crear tablas ni escribir registros de Telescope en la base MySQL casa_nativa.
+
+## 21. Categorías de productos
+
+Decisión:
+Un producto puede pertenecer a varias categorías (tabla category_product) y debe tener al menos una.
+
+Motivo:
+Permitir clasificar un mismo artículo de varias formas.
+
+## 22. Moneda de la tienda
+
+Decisión:
+La moneda (COP o USD) es una sola configuración para toda la tienda, guardada en business_settings. La cambia solo el Administrador. Al cambiarla no se convierten los precios. Los pedidos conservarán la moneda con la que se crearon.
+
+Motivo:
+Mantener todos los precios en la misma moneda sin manejar tasas de cambio.
+
+## 23. Permisos del catálogo
+
+Decisión:
+El Administrador puede ver, crear, editar y desactivar productos y categorías. El Vendedor y el Asesor solo pueden ver.
+
+Motivo:
+Controlar los precios y el contenido del catálogo desde un solo rol.
+
+## 24. Desactivación de productos
+
+Decisión:
+Los productos no se eliminan; se desactivan con is_active.
+
+Motivo:
+Conservar las referencias de pedidos y movimientos de inventario.

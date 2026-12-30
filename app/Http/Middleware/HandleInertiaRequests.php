@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use App\Models\Customer;
+use App\Models\Product;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -43,6 +44,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
                 'isAdmin' => $request->user()?->hasRole('Administrador') ?? false,
                 'canViewCustomers' => $request->user()?->can('viewAny', Customer::class) ?? false,
+                'canViewProducts' => $request->user()?->can('viewAny', Product::class) ?? false,
             ],
             'sidebarOpen' => !$request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

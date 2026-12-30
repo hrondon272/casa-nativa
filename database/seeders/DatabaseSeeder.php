@@ -19,7 +19,8 @@ class DatabaseSeeder extends Seeder
                 // RoleSeeder::class,
                 // UserSeeder::class,
                 // RoleUserSeeder::class,
-            CustomerSeeder::class,
+                // CustomerSeeder::class,
+            ProductCategorySeeder::class,
         ]);
     }
 }
