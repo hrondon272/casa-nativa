@@ -6,6 +6,8 @@
 - Versión: 8.0
 - Base de datos: casa_nativa
 
+Base auxiliar: database/telescope.sqlite (conexión telescope), usada solo por Laravel Telescope en local.
+
 ## 2. Convenciones
 
 Se utilizarán las convenciones nativas de Laravel:

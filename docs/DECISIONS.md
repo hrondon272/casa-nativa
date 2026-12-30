@@ -154,3 +154,11 @@ Un cliente puede guardarse sin direcciones. Si tiene direcciones, exactamente un
 
 Motivo:
 Por WhatsApp puede que al inicio solo se conozcan el nombre y el teléfono, y los pedidos necesitarán una dirección principal sin ambigüedad.
+
+## 20. Depuración con Laravel Telescope
+
+Decisión:
+Usar Laravel Telescope solo en el entorno local, instalado como dependencia de desarrollo. Sus datos se guardan en una base SQLite propia (conexión telescope, archivo database/telescope.sqlite). Su migración vive en database/migrations/telescope y se ejecuta con: php artisan migrate --database=telescope --path=database/migrations/telescope
+
+Motivo:
+Depurar peticiones, consultas y errores sin crear tablas ni escribir registros de Telescope en la base MySQL casa_nativa.

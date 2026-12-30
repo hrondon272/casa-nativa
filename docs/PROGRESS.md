@@ -94,6 +94,8 @@ Pasos de la Etapa C:
 
 ## 6. Próximas tareas
 
+- [ ] Instalar y verificar Laravel Telescope con base SQLite propia (decisión 20).
+
 1. Desarrollar el catálogo de productos.
 2. Implementar inventario.
 

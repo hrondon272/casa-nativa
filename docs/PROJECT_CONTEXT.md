@@ -1,4 +1,3 @@
-
 # Casa Nativa - Contexto del proyecto
 
 ## 1. Descripción
@@ -29,11 +28,13 @@ Vue.js será utilizado para construir la interfaz administrativa mediante Inerti
 ## 4. Tecnologías
 
 ### Backend
+
 - PHP 8.4
 - Laravel 13
 - MySQL 8
 
 ### Frontend
+
 - Vue.js 3
 - Inertia.js 3
 - TypeScript
@@ -41,11 +42,14 @@ Vue.js será utilizado para construir la interfaz administrativa mediante Inerti
 - shadcn-vue (Reka UI)
 
 ### Inteligencia artificial e integraciones
+
 - OpenAI API
 - WhatsApp Cloud API
 - n8n
 
 ### Herramientas
+
+- Laravel Telescope (solo en entorno local, con base SQLite propia)
 - Git
 - GitHub
 - Composer
